@@ -12,7 +12,7 @@
   var success = document.getElementById('callback-success');
   var failure = document.getElementById('callback-error');
   var failureMessage = document.getElementById('callback-error-message');
-  var fields = ['firstName', 'lastName', 'phone'];
+  var fields = ['firstName', 'lastName', 'email', 'phone'];
   var sending = false;
   var sent = false;
   var leadId = '';
@@ -40,6 +40,10 @@
         errors[name] = name === 'firstName' ? 'Please enter your first name.' : 'Please enter your last name.';
       }
     });
+    // Email (2026-12-13, Thomas: first name, last name, email, phone on every form).
+    if (!values.email || values.email.length > 120 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(values.email)) {
+      errors.email = 'Please enter your email.';
+    }
     var digits = values.phone.replace(/\D/g, '');
     if (!/^[+\d\s().-]+$/.test(values.phone) || digits.length < 10 || digits.length > 15) {
       errors.phone = 'Please enter a phone number with 10 to 15 digits.';
@@ -357,6 +361,7 @@
     var values = {
       firstName: clean(field('firstName').value),
       lastName: clean(field('lastName').value),
+      email: clean(field('email').value),
       phone: clean(field('phone').value)
     };
     var errors = validate(values);
@@ -387,8 +392,9 @@
       firstName: values.firstName,
       lastName: values.lastName,
       name: values.firstName + ' ' + values.lastName,
+      email: values.email,
       phone: values.phone.replace(/\D/g, ''),
-      message: 'Callback request\nName: ' + values.firstName + ' ' + values.lastName + '\nPhone: ' + values.phone + '\nPlease call within 24 hours to arrange a bay time; no slot booked.\nLead ID: ' + id + '\n' + sourceLine(attr),
+      message: 'Callback request\nName: ' + values.firstName + ' ' + values.lastName + '\nEmail: ' + values.email + '\nPhone: ' + values.phone + '\nPlease call within 24 hours to arrange a bay time; no slot booked.\nLead ID: ' + id + '\n' + sourceLine(attr),
       page: window.location.href,
       submittedAt: new Date().toISOString(),
       leadId: id,

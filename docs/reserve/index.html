@@ -140,6 +140,11 @@
               <span class="cb-field-error" id="callback-lastName-error"></span>
             </div>
           </div>
+          <div class="cb-field cb-email-field">
+            <label for="callback-email">Email</label>
+            <input id="callback-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required aria-describedby="callback-email-error">
+            <span class="cb-field-error" id="callback-email-error"></span>
+          </div>
           <div class="cb-field cb-phone-field">
             <label for="callback-phone">Phone number</label>
             <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="(406) 555-0123" required aria-describedby="callback-phone-error">
@@ -150,7 +155,7 @@
             <p><a href="tel:+14062336598">Call 406-233-6598</a> or <a href="sms:+14062336598">text Max</a>.</p>
           </div>
           <button class="cb-submit" type="submit" disabled><span id="callback-submit-label">Have Max call me</span><span aria-hidden="true">↗</span></button>
-          <p id="callback-contact-note" class="cb-contact-note">We’ll use your number to follow up on this request.</p>
+          <p id="callback-contact-note" class="cb-contact-note">We’ll use your number and email to follow up on this request.</p>
         </form>
         <noscript><p class="cb-error">This form needs JavaScript. <a href="tel:+14062336598">Call 406-233-6598</a> or <a href="sms:+14062336598">text Max</a> to get started.</p></noscript>
         <div class="cb-rate-note"><span>Lift &amp; shop time</span><strong>$40<span> / hour</span></strong></div><p class="cb-extras-note">Tools and other extras priced separately.</p>
@@ -178,7 +183,7 @@
   </section>
 </div>
 <script>window.BB_META={enabled:true,datasetId:"1475907024473643",business:"bridger-bayworks"};</script>
-<script src="../assets/callback.js?v=20261125-warm-shop" defer></script>
+<script src="../assets/callback.js?v=20261213-email" defer></script>
 </main>
 <footer class="site-footer">
   <div class="footer-body">
