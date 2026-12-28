@@ -395,6 +395,7 @@
       email: values.email,
       phone: values.phone.replace(/\D/g, ''),
       message: 'Callback request\nName: ' + values.firstName + ' ' + values.lastName + '\nEmail: ' + values.email + '\nPhone: ' + values.phone + '\nPlease call within 24 hours to arrange a bay time; no slot booked.\nLead ID: ' + id + '\n' + sourceLine(attr),
+      asap: Boolean(window.FGLead && window.FGLead.asap()),
       page: window.location.href,
       submittedAt: new Date().toISOString(),
       leadId: id,
@@ -443,6 +444,8 @@
       success.hidden = false;
       document.getElementById('callback-request').setAttribute('aria-labelledby', 'callback-success-heading');
       document.getElementById('callback-success-heading').focus();
+      // When an alert to Max failed, the warning on the page is the message that matters.
+      if (!warning || warning.hidden) { if (window.FGLead) window.FGLead.sent(); }
     } catch (error) {
       var timedOut = error && error.name === 'AbortError';
       var rejected = error && error.message === 'Request rejected';
