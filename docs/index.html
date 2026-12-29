@@ -10,11 +10,9 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="./assets/favicon.png?v=20261125-warm-shop" type="image/png">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&text=DriveMo.%20&display=swap">
-<link rel="stylesheet" href="./assets/site.css?v=20261125-warm-shop">
+<link rel="preload" href="./assets/fonts/barlow-condensed-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/barlow-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css?v=20261229-speed">
 <link rel="stylesheet" href="./assets/call-now.css?v=20261125-warm-shop">
 <link rel="stylesheet" href="./assets/shop-voice.css?v=20261125-warm-shop">
 <link rel="stylesheet" href="./assets/crew.css?v=20261125-warm-shop">
@@ -91,8 +89,8 @@
      Source deck: ../marketing/shop-lift-hero/. Spec: website/HERO-SLOT.md. Keep the h1 text and both buttons. -->
 <section class="hero" data-hero-slot="higgsfield" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
-    <img class="hero-poster" src="./assets/hero/shop-lift-poster.jpg?v=20261125-warm-shop" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-    <video class="hero-video" data-hero-video data-src="./assets/hero/shop-lift-hero.mp4?v=20261125-warm-shop" poster="./assets/hero/shop-lift-poster.jpg?v=20261125-warm-shop" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+    <picture><source media="(max-aspect-ratio: 3/5)" srcset="./assets/hero/shop-lift-poster-phone.webp"><img class="hero-poster" src="./assets/hero/shop-lift-poster.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></picture>
+    <video class="hero-video" data-hero-video data-src="./assets/hero/shop-lift-hero.mp4?v=20261125-warm-shop" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
   </div>
   <button class="hero-toggle" type="button" data-video-toggle aria-label="Pause the background video" hidden><svg class="ico ico-pause" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg><svg class="ico ico-play" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></button>
   <div class="hero-inner">
